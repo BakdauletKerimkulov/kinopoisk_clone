@@ -60,8 +60,6 @@ tasks.withType<Test> {
 }
 
 dependencies {
-    implementation(project(":data"))
-    implementation(project(":domain"))
     //ретрофит
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
 

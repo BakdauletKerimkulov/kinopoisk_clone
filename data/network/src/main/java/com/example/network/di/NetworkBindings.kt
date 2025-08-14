@@ -1,13 +1,15 @@
 package com.example.network.di
 
-import com.example.network.data.RemoteImagesRepositoryImpl
-import com.example.network.data.RemoteMovieDetailsRepositoryImpl
-import com.example.network.data.RemoteMoviesRepositoryImpl
-import com.example.network.data.RemoteStaffRepositoryImpl
-import com.example.data.remoterepository.IRemoteImagesRepository
-import com.example.data.remoterepository.IRemoteMovieDetailsRepository
-import com.example.data.remoterepository.IRemoteMoviesRepository
-import com.example.data.remoterepository.IRemoteStaffRepository
+import com.example.network.remote_repository_impl.RemoteImagesRepositoryImpl
+import com.example.network.remote_repository_impl.RemoteMovieDetailsRepositoryImpl
+import com.example.network.remote_repository_impl.RemoteMoviesRepositoryImpl
+import com.example.network.remote_repository_impl.RemoteStaffRepositoryImpl
+import com.example.network.remote_repository_impl.RemoteSearchRepositoryImpl
+import com.example.network.remote_repository_api.IRemoteImagesRepository
+import com.example.network.remote_repository_api.IRemoteMovieDetailsRepository
+import com.example.network.remote_repository_api.IRemoteMoviesRepository
+import com.example.network.remote_repository_api.IRemoteSearchRepository
+import com.example.network.remote_repository_api.IRemoteStaffRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -35,4 +37,9 @@ abstract class NetworkBindings {
     abstract fun bindRemoteStaffRepository(
         impl: RemoteStaffRepositoryImpl
     ): IRemoteStaffRepository
+
+    @Binds
+    abstract fun bindRemoteSearchRepository(
+        impl: RemoteSearchRepositoryImpl
+    ): IRemoteSearchRepository
 }

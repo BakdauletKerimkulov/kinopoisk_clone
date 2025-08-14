@@ -40,6 +40,8 @@ android {
 
 dependencies {
     implementation(project(":domain"))
+    implementation(project(":data:local"))
+    implementation(project(":data:network"))
 
     // Hilt
     implementation("com.google.dagger:hilt-android:2.51")

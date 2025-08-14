@@ -49,9 +49,12 @@ android {
 
 dependencies {
     implementation(project(":presentation:ui-home"))
+    implementation(project(":presentation:ui-search"))
     implementation(project(":data"))
-    implementation(project(":data:network"))
     implementation(project(":domain"))
+    implementation(project(":common"))
+    implementation(project(":presentation:ui-profile"))
+    implementation(project(":presentation:onboarding"))
 
     //Навигация
     implementation("androidx.navigation:navigation-compose:2.8.9")
@@ -59,6 +62,8 @@ dependencies {
     // Hilt
     implementation("com.google.dagger:hilt-android:2.51")
     ksp("com.google.dagger:hilt-android-compiler:2.51")
+    // Hilt с Compose
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -67,7 +72,7 @@ dependencies {
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
-    implementation(libs.androidx.material3)
+    implementation(libs.material3)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

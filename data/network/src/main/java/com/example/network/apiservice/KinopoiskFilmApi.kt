@@ -1,5 +1,7 @@
 package com.example.network.apiservice
 
+import com.example.network.models.FilmSearchResponseDto
+import com.example.network.models.FiltersResponseDto
 import com.example.network.models.ImageResponseDto
 import com.example.network.models.MovieDetailsDto
 import com.example.network.models.MovieResponseDto
@@ -42,8 +44,8 @@ interface KinopoiskFilmApi {
         @Query("genres") genres: Int? = null,
         @Query("order") order: String = "RATING",
         @Query("type") type: String = "ALL",
-        @Query("ratingFrom") ratingFrom: Double = 0.0,
-        @Query("ratingTo") ratingTo: Double = 10.0,
+        @Query("ratingFrom") ratingFrom: Int = 0,
+        @Query("ratingTo") ratingTo: Int = 10,
         @Query("yearFrom") yearFrom: Int = 1000,
         @Query("yearTo") yearTo: Int = 3000,
         @Query("imdbId") imdbId: String? = null,
@@ -62,5 +64,14 @@ interface KinopoiskFilmApi {
         @Query("type") type: String,
         @Query("page") page: Int = 1
     ) : Response<ImageResponseDto>
+
+    @GET("api/v2.1/films/search-by-keyword")
+    suspend fun searchMovies(
+        @Query("keyword") keyword: String,
+        @Query("page") page: Int = 1
+    ) : Response<FilmSearchResponseDto>
+
+    @GET("$VERSION/filters")
+    suspend fun getFilters() : Response<FiltersResponseDto>
 }
 

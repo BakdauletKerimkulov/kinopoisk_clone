@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SkillCinema</string>
+    <string name="error_network">Нет соединения с интернетом</string>
+    <string name="error_server">Ошибка сервера, попробуйте позже</string>
+    <string name="error_unknown">Что-то пошло не так, попробуйте позже</string>
+    <string name="error_generic">Что-то пошло не так, попробуйте позже</string>
+    <string name="retry_button">Повторить</string>
+    <string name="view_all">Посмотреть все</string>
+    <string name="all">Все</string>
+    <string name="skip">Пропустить</string>
+</resources>

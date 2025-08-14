@@ -9,7 +9,7 @@ data class MovieDto(
     val nameRu: String?,
     val nameEn: String?,
     val nameOriginal: String?,
-    val year: Int,
+    val year: Int?,
     val posterUrl: String,
     val posterUrlPreview: String,
     val countries: List<CountryDto>,

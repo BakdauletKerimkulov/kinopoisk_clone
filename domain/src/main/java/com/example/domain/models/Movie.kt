@@ -10,8 +10,11 @@ data class Movie(
     val genres: List<Genre>,
     val ratingKinopoisk: Double?,
     val ratingImdb: Double?,
-    val year: Int,
+    val year: Int?,
     val type: String?,
     val posterUrl: String,
     val posterUrlPreview: String,
+    val description: String? = null,
+    val filmLength: String? = null,
+    val isWatched: Boolean = false //Флаг для отслеживания, был ли фильм уже просмотрен
 )

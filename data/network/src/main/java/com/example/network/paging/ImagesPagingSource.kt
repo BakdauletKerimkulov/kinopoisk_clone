@@ -2,24 +2,23 @@ package com.example.network.paging
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.example.domain.models.Image
 import com.example.network.apiservice.KinopoiskFilmApi
-import com.example.network.mappers.toImage
+import com.example.network.models.ImageDto
 import javax.inject.Inject
 
 class ImagesPagingSource @Inject constructor(
     private val api: KinopoiskFilmApi,
     private val id: Int,
     private val type: String
-) : PagingSource<Int, Image>() {
-    override fun getRefreshKey(state: PagingState<Int, Image>): Int? {
+) : PagingSource<Int, ImageDto>() {
+    override fun getRefreshKey(state: PagingState<Int, ImageDto>): Int? {
         return state.anchorPosition?.let { anchorPosition ->
             state.closestPageToPosition(anchorPosition)?.prevKey?.plus(1)
                 ?: state.closestPageToPosition(anchorPosition)?.nextKey?.minus(1)
         }
     }
 
-    override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Image> {
+    override suspend fun load(params: LoadParams<Int>): LoadResult<Int, ImageDto> {
         val page = params.key ?: 1
 
         return try {
@@ -29,7 +28,7 @@ class ImagesPagingSource @Inject constructor(
                 val data = response.body()?.items ?: emptyList()
 
                 LoadResult.Page(
-                    data = data.map { it.toImage() },
+                    data = data,
                     prevKey = if (page == 1) null else page - 1,
                     nextKey = if (page == response.body()?.totalPages || data.isEmpty()) null else page + 1
                 )

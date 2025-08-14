@@ -1,0 +1,53 @@
+package com.example.common
+
+import com.example.domain.models.Country
+import com.example.domain.models.Genre
+import com.example.domain.models.MovieDetails
+
+val movieDetails = MovieDetails(
+    kinopoiskId = 0,
+    kinopoiskHDId = null,
+    imdbId = null,
+    nameRu = "Название на русском",
+    nameEn = "Name in English",
+    nameOriginal = "Original Name",
+    posterUrl = "https://via.placeholder.com/300x450.png?text=Poster",
+    posterUrlPreview = "https://via.placeholder.com/100x150.png?text=Preview",
+    coverUrl = null,
+    logoUrl = null,
+    reviewsCount = 0,
+    ratingGoodReview = null,
+    ratingGoodReviewVoteCount = null,
+    ratingKinopoisk = 0.0,
+    ratingKinopoiskVoteCount = 0,
+    ratingImdb = 0.0,
+    ratingImdbVoteCount = 0,
+    ratingFilmCritics = null,
+    ratingFilmCriticsVoteCount = null,
+    ratingAwait = null,
+    ratingAwaitCount = null,
+    ratingRfCritics = null,
+    ratingRfCriticsVoteCount = null,
+    webUrl = "https://example.com",
+    year = 2023,
+    filmLength = 120,
+    slogan = "Лучший фильм всех времён",
+    description = "Описание фильма...",
+    shortDescription = "Короткое описание.",
+    editorAnnotation = null,
+    isTicketsAvailable = false,
+    productionStatus = "POST_PRODUCTION",
+    type = "FILM",
+    ratingMpaa = "PG-13",
+    ratingAgeLimits = "age12",
+    hasImax = false,
+    has3D = false,
+    lastSync = "2025-04-06T00:00:00.000Z",
+    countries = listOf(Country(1, "США")),
+    genres = listOf(Genre(1, "драма")),
+    startYear = 2023,
+    endYear = null,
+    serial = false,
+    shortFilm = false,
+    completed = true
+)
